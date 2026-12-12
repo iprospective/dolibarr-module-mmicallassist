@@ -1,0 +1,55 @@
+/* Assistant d'appel (mmicallassist) — mise en page de assist.php.
+ * Les couleurs reprennent les variables du thème Dolibarr quand elles existent, pour suivre le thème choisi. */
+
+/* Barre du haut : état du flux, appels connus, saisie manuelle d'un numéro. */
+.mmica-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.mmica-etat { padding: 3px 10px; border-radius: 12px; font-size: .9em; background: #eee; }
+.mmica-etat::before { content: "● "; }
+.mmica-etat-connected { background: #e3f4e6; color: #1e7b34; }
+.mmica-etat-connecting { background: #fff4d6; color: #8a6100; }
+.mmica-etat-disconnected, .mmica-etat-notconfigured { background: #fbe4e4; color: #a12626; }
+.mmica-appels { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.mmica-appel { padding: 3px 10px; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.mmica-appel.actif { border-color: var(--colortextlink, #263c5c); font-weight: bold; }
+.mmica-appel.fini { opacity: .6; }
+.mmica-manuel input { margin-right: 4px; }
+
+/* Deux colonnes : la conversation à gauche, les propositions à droite (empilées sur petit écran). */
+.mmica-colonnes { display: flex; gap: 16px; align-items: flex-start; }
+.mmica-gauche { flex: 0 0 40%; min-width: 0; position: sticky; top: 60px; }
+.mmica-droite { flex: 1; min-width: 0; }
+@media (max-width: 900px) {
+	.mmica-colonnes { flex-direction: column; }
+	.mmica-gauche { position: static; flex-basis: auto; width: 100%; }
+}
+
+/* Transcription : l'appelant à gauche, le conseiller à droite, les conseils de l'IA en encadré. */
+.mmica-fil { max-height: 70vh; overflow-y: auto; padding: 6px; border: 1px solid #ddd; border-radius: 4px; }
+.mmica-phrase { margin: 4px 0; padding: 6px 9px; border-radius: 8px; max-width: 88%; }
+.mmica-phrase.mmica-client { background: #eef3fa; }
+.mmica-phrase.mmica-vous { background: #f1f1f1; margin-left: auto; }
+.mmica-phrase.mmica-assistante { background: #f3eefa; }
+.mmica-phrase.mmica-systeme { background: none; font-size: .85em; opacity: .7; padding: 2px 9px; }
+.mmica-phrase.mmica-conseil { background: #fff8e1; border-left: 3px solid #e0a800; max-width: 100%; font-style: italic; white-space: pre-line; }
+.mmica-qui { display: block; font-size: .78em; opacity: .65; }
+.mmica-resume { margin-bottom: 8px; padding: 6px 9px; background: #f6f6f6; border-radius: 4px; }
+
+/* Blocs de propositions. */
+.mmica-bloc { margin-bottom: 14px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; }
+.mmica-bloc h3 { margin: 0 0 8px; }
+.mmica-ligne { margin: 4px 0; }
+.mmica-choisi { font-size: 1.1em; }
+.mmica-choisi .button { margin-left: 8px; }
+.mmica-intention { margin-left: 8px; vertical-align: middle; }
+.mmica-creer { margin-top: 8px; }
+.mmica-creer summary { cursor: pointer; }
+.mmica-form { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: flex-end; margin-top: 6px; }
+.mmica-form label { display: flex; flex-direction: column; font-size: .9em; }
+.mmica-onglets { display: flex; gap: 4px; margin: 6px 0; border-bottom: 1px solid #ddd; }
+.mmica-onglet { padding: 4px 10px; cursor: pointer; border: 1px solid transparent; border-bottom: none; border-radius: 4px 4px 0 0; }
+.mmica-onglet.actif { border-color: #ddd; background: #fff; font-weight: bold; }
+.mmica-encours td:first-child { border-left: 3px solid var(--colortextlink, #263c5c); }
+.mmica-produit { margin-bottom: 10px; }
+.mmica-entendu { font-weight: bold; margin-bottom: 2px; }
+.mmica-ajoute { color: #1e7b34; white-space: nowrap; }
+.mmica-recherche { margin-top: 10px; }
