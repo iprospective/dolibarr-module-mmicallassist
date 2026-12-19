@@ -26,7 +26,14 @@
  * État conservé par appel dans sessionStorage (client choisi, projet, devis, produits ajoutés) : recharger
  * la page en cours d'appel ne perd rien.
  */
-(function () {
+// Dolibarr charge ce script dans <head>, avant le cadre #mmicallassist : on attend que la page soit construite.
+(function (demarrer) {
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', demarrer);
+	} else {
+		demarrer();
+	}
+})(function () {
 	'use strict';
 
 	var racine = document.getElementById('mmicallassist');
@@ -728,4 +735,4 @@
 		ouvrirManuel(CONF.tel);   // page ouverte par un logiciel de téléphonie avec le numéro de l'appelant
 	}
 	connecter();
-})();
+});
